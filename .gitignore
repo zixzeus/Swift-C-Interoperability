@@ -1,5 +1,14 @@
+# Swift build files
 swift/.build/
 swift/.swiftpm/
-.DS_Store
+.build/
+
+# C++ build files
 build/
 install/
+
+# System files
+.DS_Store
+
+# VS Code
+.vscode/settings.json
