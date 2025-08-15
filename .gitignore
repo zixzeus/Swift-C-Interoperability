@@ -1,0 +1,5 @@
+swift/.build/
+swift/.swiftpm/
+.DS_Store
+build/
+install/
