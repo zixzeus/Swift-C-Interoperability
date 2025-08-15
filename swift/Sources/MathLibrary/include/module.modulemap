@@ -1,4 +1,0 @@
-module MathLibrary {
-    header "MathLib.h"
-    export *
-}

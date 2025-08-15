@@ -9,32 +9,23 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "MathLibrary",
-            targets: ["MathLibrary"]),
+            name: "CxxMathLibrary",
+            targets: ["CxxMathLibrary"]),
         .executable(
             name: "MathDemo",
             targets: ["MathDemo"]),
     ],
     targets: [
+        // C++ library target - Swift Package Manager will auto-generate module map
         .target(
-            name: "MathLibrary",
-            path: "Sources/MathLibrary",
-            publicHeadersPath: "include",
-            cxxSettings: [
-                .unsafeFlags([
-                    "-I../install/include"
-                ])
-            ],
-            linkerSettings: [
-                .unsafeFlags([
-                    "-L../install/lib",
-                    "-lMathLib"
-                ])
-            ]
+            name: "CxxMathLibrary",
+            path: "Sources/CxxMathLibrary",
+            publicHeadersPath: "include"
         ),
+        // Swift executable target that uses C++ library
         .executableTarget(
             name: "MathDemo",
-            dependencies: ["MathLibrary"],
+            dependencies: ["CxxMathLibrary"],
             swiftSettings: [.interoperabilityMode(.Cxx)]
         ),
     ],
